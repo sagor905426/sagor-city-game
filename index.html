@@ -16,7 +16,7 @@
 <canvas id="c"></canvas><canvas id="map" width="92" height="92"></canvas>
 <div id="hud"><span class="pill">🏙️ সাগর সিটি</span><span class="pill" id="info">🚶 হাঁটা · 🪙 0</span></div>
 <div id="hint">🚗 গাড়ির কাছে গিয়ে বাটন চাপো</div>
-<div id="start"><h1>🏙️ সাগর সিটি</h1><p>সাগর আর লিমা পাশাপাশি হাঁটবে, গাড়িও চালাবে · কয়েন নাও · ট্রাফিক এড়াও</p><button id="go">▶ START</button><p>ফোন: বাটন চাপো · গাড়িতে উঠতে 🚗 · PC: ← → ↑ ↓ + E</p></div>
+<div id="start"><h1>🏙️ সাগর সিটি</h1><p>সবুজ জার্সিতে সাগর আর হলুদ হিজাব ও নীল শাড়িতে লিমা পাশাপাশি হাঁটবে, গাড়িও চালাবে · কয়েন নাও · ট্রাফিক এড়াও</p><button id="go">▶ START</button><p>ফোন: বাটন চাপো · গাড়িতে উঠতে 🚗 · PC: ← → ↑ ↓ + E</p></div>
 <div class="controls" id="left"><button data-k="left">◀</button><button data-k="right">▶</button></div>
 <div class="controls" id="right"><button data-k="brake">🛑</button><button data-k="gas">⚡</button></div>
 <button id="mode" title="গাড়িতে ওঠো / নামো">🚗</button>
@@ -87,49 +87,119 @@ x.fillStyle='#fef08a';x.fillRect(p.x-w*.42,p.y-h*.35,w*.18,h*.14);x.fillRect(p.x
 x.fillStyle='#ef4444';x.fillRect(p.x-w*.42,p.y-h*.75,w*.16,h*.12);x.fillRect(p.x+w*.26,p.y-h*.75,w*.16,h*.12);
 x.fillStyle='#000';[-.38,.38].forEach(o=>{x.beginPath();x.arc(p.x+o*w,p.y,w*.14,0,7);x.fill()})}
 function drawSagor(wx,wz,t){let p=proj(wx,wz,0);if(!p)return;let s=p.f,bob=moving?Math.abs(Math.sin(walkPhase))*.35*s:0,leg=moving?Math.sin(walkPhase)*1.1*s:0;
-x.fillStyle='#0006';x.beginPath();x.ellipse(p.x,p.y,1.6*s,.45*s,0,0,7);x.fill();
-// legs (jeans) + shoes
-x.strokeStyle='#1d4ed8';x.lineWidth=Math.max(2,.75*s);x.lineCap='round';
-x.beginPath();x.moveTo(p.x-.55*s,p.y-2.6*s-bob);x.lineTo(p.x-.55*s+leg,p.y);x.stroke();
-x.beginPath();x.moveTo(p.x+.55*s,p.y-2.6*s-bob);x.lineTo(p.x+.55*s-leg,p.y);x.stroke();
-x.fillStyle='#dc2626';x.beginPath();x.ellipse(p.x-.55*s+leg,p.y, .55*s,.28*s,0,0,7);x.fill();
-x.beginPath();x.ellipse(p.x+.55*s-leg,p.y, .55*s,.28*s,0,0,7);x.fill();
-// body (green shirt)
-x.fillStyle='#16a34a';x.beginPath();x.roundRect(p.x-1.25*s,p.y-5.6*s-bob,2.5*s,3.1*s,.7*s);x.fill();
-// arms swinging
-x.strokeStyle='#b45309';x.lineWidth=Math.max(2,.6*s);
-x.beginPath();x.moveTo(p.x-1.25*s,p.y-5.2*s-bob);x.lineTo(p.x-1.9*s-leg*.7,p.y-2.9*s-bob);x.stroke();
-x.beginPath();x.moveTo(p.x+1.25*s,p.y-5.2*s-bob);x.lineTo(p.x+1.9*s+leg*.7,p.y-2.9*s-bob);x.stroke();
-// head + hair + sunglasses
-x.fillStyle='#f59e0b';x.beginPath();x.arc(p.x,p.y-6.7*s-bob,1.25*s,0,7);x.fill();
-x.fillStyle='#111';x.beginPath();x.arc(p.x,p.y-7.25*s-bob,1.25*s,Math.PI,0);x.fill();
-x.fillRect(p.x-1.05*s,p.y-6.95*s-bob,2.1*s,.45*s);
+x.fillStyle='#0006';x.beginPath();x.ellipse(p.x,p.y,1.7*s,.45*s,0,0,7);x.fill();
+// jeans + red sneakers (below the jersey in his photo)
+x.strokeStyle='#1e3a5f';x.lineWidth=Math.max(2,.8*s);x.lineCap='round';
+x.beginPath();x.moveTo(p.x-.58*s,p.y-2.55*s-bob);x.lineTo(p.x-.58*s+leg,p.y-.12*s);x.stroke();
+x.beginPath();x.moveTo(p.x+.58*s,p.y-2.55*s-bob);x.lineTo(p.x+.58*s-leg,p.y-.12*s);x.stroke();
+x.fillStyle='#dc2626';x.beginPath();x.ellipse(p.x-.58*s+leg,p.y,.58*s,.28*s,0,0,7);x.fill();
+x.beginPath();x.ellipse(p.x+.58*s-leg,p.y,.58*s,.28*s,0,0,7);x.fill();
+x.fillStyle='#fff';x.fillRect(p.x-1.12*s+leg,p.y-.08*s,1.08*s,.14*s);x.fillRect(p.x+.04*s-leg,p.y-.08*s,1.08*s,.14*s);
+// long jersey sleeves: lime-green upper arm, navy forearm with white network lines + yellow dots
+[-1,1].forEach(side=>{let sw=(side<0?-leg:leg)*.72,sx=p.x+side*1.32*s,sy=p.y-5.35*s-bob,ex=p.x+side*1.85*s+sw*.45,ey=p.y-4.05*s-bob,hx=p.x+side*1.95*s+sw,hy=p.y-2.85*s-bob;
+x.strokeStyle='#57cc08';x.lineWidth=Math.max(2,.88*s);x.beginPath();x.moveTo(sx,sy);x.lineTo(ex,ey);x.stroke();
+x.strokeStyle='#1e3a5f';x.beginPath();x.moveTo(ex,ey);x.lineTo(hx,hy);x.stroke();
+x.strokeStyle='#ffffffcc';x.lineWidth=Math.max(1,.13*s);x.beginPath();x.moveTo(ex-.25*s,ey+.15*s);x.lineTo(hx+.18*s,hy-.35*s);x.stroke();x.beginPath();x.moveTo(ex+.3*s,ey+.35*s);x.lineTo(hx-.22*s,hy-.1*s);x.stroke();
+x.fillStyle='#fde047';[[ex,ey+.45*s],[hx-.15*s,hy-.55*s]].forEach(q=>{x.beginPath();x.arc(q[0],q[1],Math.max(1.2,.14*s),0,7);x.fill()});
+x.fillStyle='#d99a5c';x.beginPath();x.arc(hx,hy,.34*s,0,7);x.fill()});
+// jersey torso: lime green fading through teal to navy, like the photo
+let top=p.y-5.8*s-bob,bot=p.y-2.4*s-bob,jg=x.createLinearGradient(p.x,top,p.x,bot);
+jg.addColorStop(0,'#8ee60f');jg.addColorStop(.42,'#2fbf3f');jg.addColorStop(.72,'#0f766e');jg.addColorStop(1,'#1e3a5f');
+x.save();x.beginPath();x.roundRect(p.x-1.45*s,top,2.9*s,bot-top,.75*s);x.clip();x.fillStyle=jg;x.fillRect(p.x-1.5*s,top,3*s,bot-top);
+// white geometric network + yellow dots printed on the jersey
+x.strokeStyle='#ffffffd9';x.lineWidth=Math.max(1,.13*s);
+[[-1.3,-4.9,-.3,-4.2],[-.3,-4.2,.7,-4.8],[.7,-4.8,1.35,-4.1],[-1.35,-3.7,-.2,-3.15],[-.2,-3.15,.85,-3.75],[.85,-3.75,1.4,-3.1],[-.3,-4.2,-.2,-3.15],[.7,-4.8,.85,-3.75],[-1.1,-2.75,0,-3.0],[0,-3.0,1.15,-2.7]].forEach(l=>{x.beginPath();x.moveTo(p.x+l[0]*s,p.y+l[1]*s-bob);x.lineTo(p.x+l[2]*s,p.y+l[3]*s-bob);x.stroke()});
+x.fillStyle='#fde047';[[-.3,-4.2],[.7,-4.8],[-.2,-3.15],[.85,-3.75],[0,-3.0],[-1.05,-3.45],[1.15,-3.35]].forEach(q=>{x.beginPath();x.arc(p.x+q[0]*s,p.y+q[1]*s-bob,Math.max(1.2,.15*s),0,7);x.fill()});
+x.restore();x.strokeStyle='#14532d55';x.lineWidth=Math.max(1,.12*s);x.beginPath();x.roundRect(p.x-1.45*s,top,2.9*s,bot-top,.75*s);x.stroke();
+// navy mandarin collar with neon trim, placket and buttons
+x.fillStyle='#172554';x.beginPath();x.moveTo(p.x-.72*s,top+.08*s);x.lineTo(p.x+.72*s,top+.08*s);x.lineTo(p.x+.38*s,top+.72*s);x.lineTo(p.x,top+1.05*s);x.lineTo(p.x-.38*s,top+.72*s);x.closePath();x.fill();
+x.strokeStyle='#a3e635';x.lineWidth=Math.max(1,.14*s);x.beginPath();x.moveTo(p.x-.72*s,top+.12*s);x.lineTo(p.x,top+1.02*s);x.lineTo(p.x+.72*s,top+.12*s);x.stroke();
+x.fillStyle='#111827';[.82,1.35].forEach(o=>{x.beginPath();x.arc(p.x,top+o*s,Math.max(1.2,.14*s),0,7);x.fill()});
+// small dark three-stripe mark on the chest, as in the photo
+x.fillStyle='#111827';[0,1,2].forEach(i=>{x.save();x.translate(p.x-.98*s+i*.24*s,p.y-4.72*s-bob);x.transform(1,0,-.45,1,0,0);x.fillRect(0,-(.28+i*.13)*s,.15*s,(.42+i*.13)*s);x.restore()});
+// neck, ears, face, short beard and styled black hair (no sunglasses, as in the photo)
+x.fillStyle='#c47f45';x.fillRect(p.x-.38*s,p.y-6.15*s-bob,.76*s,.55*s);
+let cy=p.y-6.85*s-bob;
+x.fillStyle='#d99a5c';[-1,1].forEach(side=>{x.beginPath();x.ellipse(p.x+side*1.08*s,cy+.08*s,.24*s,.38*s,0,0,7);x.fill()});
+x.beginPath();x.ellipse(p.x,cy,1.12*s,1.3*s,0,0,7);x.fill();
+// beard around the jaw, leaving the mouth area clear
+x.fillStyle='#2b211c';x.beginPath();x.ellipse(p.x,cy+.52*s,1.0*s,.92*s,0,0,7);x.fill();
+x.fillStyle='#d99a5c';x.beginPath();x.ellipse(p.x,cy+.22*s,.76*s,.82*s,0,0,7);x.fill();
+x.fillStyle='#2b211c';x.beginPath();x.ellipse(p.x,cy+1.02*s,.48*s,.34*s,0,0,7);x.fill();
+// hair: short sides with a raised quiff on top
+x.fillStyle='#111827';x.beginPath();x.ellipse(p.x,cy-.82*s,1.16*s,.72*s,0,Math.PI,0);x.fill();
+x.beginPath();x.ellipse(p.x+.18*s,cy-1.28*s,.82*s,.5*s,-.18,Math.PI,0);x.fill();
+x.fillRect(p.x-1.14*s,cy-.88*s,.24*s,.85*s);x.fillRect(p.x+.9*s,cy-.88*s,.24*s,.85*s);
+// brows, eyes, nose, gentle smile
+x.strokeStyle='#1f2937';x.lineWidth=Math.max(1,.15*s);x.lineCap='round';
+x.beginPath();x.moveTo(p.x-.62*s,cy-.28*s);x.lineTo(p.x-.2*s,cy-.34*s);x.stroke();x.beginPath();x.moveTo(p.x+.2*s,cy-.34*s);x.lineTo(p.x+.62*s,cy-.28*s);x.stroke();
+x.fillStyle='#111827';[-1,1].forEach(side=>{x.beginPath();x.ellipse(p.x+side*.42*s,cy-.02*s,.13*s,.17*s,0,0,7);x.fill()});
+x.strokeStyle='#a16207';x.lineWidth=Math.max(1,.11*s);x.beginPath();x.moveTo(p.x,cy+.08*s);x.lineTo(p.x-.1*s,cy+.42*s);x.stroke();
+x.strokeStyle='#7c2d12';x.lineWidth=Math.max(1,.14*s);x.beginPath();x.arc(p.x,cy+.52*s,.38*s,.18*Math.PI,.82*Math.PI);x.stroke();
 // name
-x.fillStyle='#fff';x.font=`900 ${Math.max(11,1.5*s)}px system-ui`;x.textAlign='center';x.shadowColor='#000';x.shadowBlur=4;x.fillText('সাগর',p.x,p.y-8.6*s-bob);x.shadowBlur=0}
-function drawLima(wx,wz,t){let p=proj(wx,wz,0);if(!p)return;let s=p.f,ph=walkPhase+Math.PI,bob=moving?Math.abs(Math.sin(ph))*.32*s:0,leg=moving?Math.sin(ph)*1.0*s:0;
-x.fillStyle='#0006';x.beginPath();x.ellipse(p.x,p.y,1.5*s,.42*s,0,0,7);x.fill();
-// long hair behind body
-x.fillStyle='#1f2937';x.beginPath();x.roundRect(p.x-1.15*s,p.y-7.6*s-bob,2.3*s,4.6*s,1.1*s);x.fill();
-// legs + shoes
-x.strokeStyle='#f9a8d4';x.lineWidth=Math.max(2,.65*s);x.lineCap='round';
-x.beginPath();x.moveTo(p.x-.5*s,p.y-2.4*s-bob);x.lineTo(p.x-.5*s+leg,p.y);x.stroke();
-x.beginPath();x.moveTo(p.x+.5*s,p.y-2.4*s-bob);x.lineTo(p.x+.5*s-leg,p.y);x.stroke();
-x.fillStyle='#db2777';x.beginPath();x.ellipse(p.x-.5*s+leg,p.y,.5*s,.26*s,0,0,7);x.fill();
-x.beginPath();x.ellipse(p.x+.5*s-leg,p.y,.5*s,.26*s,0,0,7);x.fill();
-// pink dress (kameez, wider at bottom)
-x.fillStyle='#ec4899';x.beginPath();x.moveTo(p.x-1.05*s,p.y-5.5*s-bob);x.lineTo(p.x+1.05*s,p.y-5.5*s-bob);x.lineTo(p.x+1.55*s,p.y-2.2*s-bob);x.lineTo(p.x-1.55*s,p.y-2.2*s-bob);x.closePath();x.fill();
-x.fillStyle='#fbcfe8';x.fillRect(p.x-1.05*s,p.y-5.5*s-bob,2.1*s,.45*s);
-// arms swinging opposite to Sagor
-x.strokeStyle='#b45309';x.lineWidth=Math.max(2,.55*s);
-x.beginPath();x.moveTo(p.x-1.05*s,p.y-5.1*s-bob);x.lineTo(p.x-1.75*s-leg*.7,p.y-2.9*s-bob);x.stroke();
-x.beginPath();x.moveTo(p.x+1.05*s,p.y-5.1*s-bob);x.lineTo(p.x+1.75*s+leg*.7,p.y-2.9*s-bob);x.stroke();
-// head + hair top + eyes/smile
-x.fillStyle='#fbbf24';x.beginPath();x.arc(p.x,p.y-6.6*s-bob,1.15*s,0,7);x.fill();
-x.fillStyle='#111827';x.beginPath();x.arc(p.x,p.y-7.05*s-bob,1.18*s,Math.PI,0);x.fill();
-x.fillStyle='#111';x.beginPath();x.arc(p.x-.42*s,p.y-6.65*s-bob,.13*s,0,7);x.fill();x.beginPath();x.arc(p.x+.42*s,p.y-6.65*s-bob,.13*s,0,7);x.fill();
-x.strokeStyle='#be185d';x.lineWidth=Math.max(1,.14*s);x.beginPath();x.arc(p.x,p.y-6.25*s-bob,.42*s,.15*Math.PI,.85*Math.PI);x.stroke();
+x.fillStyle='#fff';x.font=`900 ${Math.max(11,1.5*s)}px system-ui`;x.textAlign='center';x.shadowColor='#000';x.shadowBlur=4;x.fillText('সাগর',p.x,p.y-8.75*s-bob);x.shadowBlur=0}
+
+function drawLima(wx,wz,t){let p=proj(wx,wz,0);if(!p)return;let s=p.f,ph=walkPhase+Math.PI,bob=moving?Math.abs(Math.sin(ph))*.3*s:0,leg=moving?Math.sin(ph)*.85*s:0;
+x.fillStyle='#0006';x.beginPath();x.ellipse(p.x,p.y,1.65*s,.42*s,0,0,7);x.fill();
+// gold sandals peeking out under the sari hem as she walks
+x.fillStyle='#d97706';x.beginPath();x.ellipse(p.x-.62*s+leg*.7,p.y,.52*s,.25*s,0,0,7);x.fill();
+x.beginPath();x.ellipse(p.x+.62*s-leg*.7,p.y,.52*s,.25*s,0,0,7);x.fill();
+// yellow hijab drape behind the shoulders (no loose hair, as in the photo)
+let hg=x.createLinearGradient(p.x,p.y-8.2*s-bob,p.x,p.y-3.6*s-bob);hg.addColorStop(0,'#facc15');hg.addColorStop(1,'#eab308');
+x.fillStyle=hg;x.beginPath();x.moveTo(p.x-1.42*s,p.y-7.4*s-bob);x.quadraticCurveTo(p.x,p.y-8.55*s-bob,p.x+1.42*s,p.y-7.4*s-bob);
+x.lineTo(p.x+1.62*s,p.y-3.9*s-bob);x.quadraticCurveTo(p.x,p.y-3.35*s-bob,p.x-1.62*s,p.y-3.9*s-bob);x.closePath();x.fill();
+// blue sari skirt with gold dots and a gold hem
+let waist=p.y-4.75*s-bob,hem=p.y-.18*s,sg=x.createLinearGradient(p.x,waist,p.x,hem);sg.addColorStop(0,'#1d4ed8');sg.addColorStop(1,'#172554');
+x.save();x.beginPath();x.moveTo(p.x-1.12*s,waist);x.lineTo(p.x+1.12*s,waist);x.lineTo(p.x+1.78*s,hem);x.lineTo(p.x-1.78*s,hem);x.closePath();x.clip();
+x.fillStyle=sg;x.fillRect(p.x-1.85*s,waist,3.7*s,hem-waist);
+x.fillStyle='#fbbf24';for(let r=0;r<4;r++)for(let c=-2;c<=2;c++){x.beginPath();x.arc(p.x+(c*.68+(r%2?.3:0))*s,waist+(.75+r*.95)*s,Math.max(1.1,.13*s),0,7);x.fill()}
+// maroon-and-gold border strip down one side of the sari
+x.fillStyle='#7f1d1d';x.fillRect(p.x+1.08*s,waist,.42*s,hem-waist);x.fillStyle='#f59e0b';x.fillRect(p.x+1.02*s,waist,.09*s,hem-waist);x.fillRect(p.x+1.48*s,waist,.09*s,hem-waist);
+// pleat lines and gold hem band
+x.strokeStyle='#93c5fd66';x.lineWidth=Math.max(1,.1*s);[-1,-.5,0,.5].forEach(o=>{x.beginPath();x.moveTo(p.x+o*s,waist+.25*s);x.lineTo(p.x+o*1.45*s,hem-.45*s);x.stroke()});
+x.fillStyle='#f59e0b';x.fillRect(p.x-1.85*s,hem-.42*s,3.7*s,.42*s);x.fillStyle='#b45309';x.fillRect(p.x-1.85*s,hem-.42*s,3.7*s,.09*s);
+x.restore();
+// sari torso (blue blouse) with a diagonal gold-bordered sash
+x.fillStyle='#1e40af';x.beginPath();x.roundRect(p.x-1.18*s,p.y-5.75*s-bob,2.36*s,1.25*s,.55*s);x.fill();
+x.save();x.beginPath();x.roundRect(p.x-1.18*s,p.y-5.75*s-bob,2.36*s,1.25*s,.55*s);x.clip();
+x.strokeStyle='#f59e0b';x.lineWidth=.34*s;x.beginPath();x.moveTo(p.x+1.25*s,p.y-5.85*s-bob);x.lineTo(p.x-1.05*s,p.y-4.35*s-bob);x.stroke();
+x.strokeStyle='#7f1d1d';x.lineWidth=.15*s;x.beginPath();x.moveTo(p.x+1.25*s,p.y-5.62*s-bob);x.lineTo(p.x-1.05*s,p.y-4.12*s-bob);x.stroke();x.restore();
+// hijab front drape over the chest, with soft fold lines
+x.fillStyle=hg;x.beginPath();x.moveTo(p.x-1.05*s,p.y-6.15*s-bob);x.quadraticCurveTo(p.x,p.y-5.35*s-bob,p.x+1.05*s,p.y-6.15*s-bob);
+x.lineTo(p.x+.82*s,p.y-4.35*s-bob);x.quadraticCurveTo(p.x,p.y-3.95*s-bob,p.x-.82*s,p.y-4.35*s-bob);x.closePath();x.fill();
+x.strokeStyle='#ca8a04aa';x.lineWidth=Math.max(1,.1*s);[-.55,0,.55].forEach(o=>{x.beginPath();x.moveTo(p.x+o*s,p.y-5.75*s-bob);x.quadraticCurveTo(p.x+o*.8*s,p.y-5.0*s-bob,p.x+o*.65*s,p.y-4.3*s-bob);x.stroke()});
+// arms: patterned blue-gold sleeves, skin forearms, a watch on one wrist
+let hands={};
+[-1,1].forEach(side=>{let sw=(side<0?-leg:leg)*.7,sx=p.x+side*1.22*s,sy=p.y-5.45*s-bob,ex=p.x+side*1.72*s+sw*.45,ey=p.y-4.35*s-bob,hx=p.x+side*1.82*s+sw,hy=p.y-3.25*s-bob;hands[side]=[hx,hy];
+x.strokeStyle='#b45309';x.lineWidth=Math.max(2,.72*s);x.lineCap='round';x.beginPath();x.moveTo(sx,sy);x.lineTo(ex,ey);x.stroke();
+x.strokeStyle='#1d4ed8';x.lineWidth=Math.max(1,.3*s);x.beginPath();x.moveTo(sx,sy+.18*s);x.lineTo(ex,ey+.18*s);x.stroke();
+x.strokeStyle='#e8b07d';x.lineWidth=Math.max(2,.55*s);x.beginPath();x.moveTo(ex,ey);x.lineTo(hx,hy);x.stroke();
+x.fillStyle='#e8b07d';x.beginPath();x.arc(hx,hy,.3*s,0,7);x.fill();
+if(side>0){x.fillStyle='#f8fafc';x.beginPath();x.arc(hx-.08*s,hy-.42*s,Math.max(1.4,.2*s),0,7);x.fill();x.strokeStyle='#92400e';x.lineWidth=Math.max(1,.08*s);x.stroke()}});
+// small grey side bag, as in the photo
+x.strokeStyle='#6b7280';x.lineWidth=Math.max(1,.14*s);x.beginPath();x.moveTo(p.x+.95*s,p.y-5.5*s-bob);x.lineTo(p.x+1.62*s,p.y-3.75*s-bob);x.stroke();
+x.fillStyle='#9ca3af';x.beginPath();x.roundRect(p.x+1.28*s,p.y-3.85*s-bob,.95*s,.78*s,.22*s);x.fill();
+x.fillStyle='#6b7280';x.fillRect(p.x+1.28*s,p.y-3.85*s-bob,.95*s,.2*s);
+// white kash flower held in one hand, as in the photo
+let kh=hands[-1];x.strokeStyle='#a16207';x.lineWidth=Math.max(1,.1*s);x.beginPath();x.moveTo(kh[0],kh[1]+.5*s);x.lineTo(kh[0]-.55*s,kh[1]-2.5*s);x.stroke();
+x.fillStyle='#ffffffee';x.beginPath();x.ellipse(kh[0]-.68*s,kh[1]-3.15*s,.42*s,1.05*s,-.22,0,7);x.fill();
+x.strokeStyle='#e5e7eb';x.lineWidth=Math.max(1,.07*s);[-.3,0,.3].forEach(o=>{x.beginPath();x.moveTo(kh[0]-.55*s,kh[1]-2.45*s);x.quadraticCurveTo(kh[0]+(o-.55)*s,kh[1]-3.3*s,kh[0]+(o-.7)*s,kh[1]-4.05*s);x.stroke()});
+// face framed by the yellow hijab
+let cy=p.y-6.95*s-bob;
+x.fillStyle=hg;x.beginPath();x.ellipse(p.x,cy,1.32*s,1.5*s,0,0,7);x.fill();
+x.strokeStyle='#ca8a04';x.lineWidth=Math.max(1,.14*s);x.beginPath();x.ellipse(p.x,cy+.05*s,1.02*s,1.22*s,0,0,7);x.stroke();
+x.fillStyle='#f0c297';x.beginPath();x.ellipse(p.x,cy+.08*s,.94*s,1.14*s,0,0,7);x.fill();
+x.fillStyle='#fda4af88';[-1,1].forEach(side=>{x.beginPath();x.ellipse(p.x+side*.58*s,cy+.42*s,.24*s,.15*s,0,0,7);x.fill()});
+x.strokeStyle='#1f2937';x.lineWidth=Math.max(1,.13*s);x.lineCap='round';
+x.beginPath();x.moveTo(p.x-.58*s,cy-.3*s);x.quadraticCurveTo(p.x-.38*s,cy-.42*s,p.x-.16*s,cy-.32*s);x.stroke();
+x.beginPath();x.moveTo(p.x+.16*s,cy-.32*s);x.quadraticCurveTo(p.x+.38*s,cy-.42*s,p.x+.58*s,cy-.3*s);x.stroke();
+x.fillStyle='#111827';[-1,1].forEach(side=>{x.beginPath();x.ellipse(p.x+side*.38*s,cy-.05*s,.12*s,.16*s,0,0,7);x.fill();
+x.fillStyle='#fff';x.beginPath();x.arc(p.x+side*.38*s+.04*s,cy-.1*s,Math.max(1,.045*s),0,7);x.fill();x.fillStyle='#111827'});
+x.strokeStyle='#c47f45';x.lineWidth=Math.max(1,.1*s);x.beginPath();x.moveTo(p.x,cy+.08*s);x.lineTo(p.x-.08*s,cy+.38*s);x.stroke();
+x.strokeStyle='#be123c';x.lineWidth=Math.max(1,.16*s);x.beginPath();x.arc(p.x,cy+.48*s,.36*s,.18*Math.PI,.82*Math.PI);x.stroke();
 // name + heart
-x.fillStyle='#fff';x.font=`900 ${Math.max(11,1.4*s)}px system-ui`;x.textAlign='center';x.shadowColor='#000';x.shadowBlur=4;x.fillText('লিমা ❤️',p.x,p.y-8.5*s-bob);x.shadowBlur=0}
+x.fillStyle='#fff';x.font=`900 ${Math.max(11,1.4*s)}px system-ui`;x.textAlign='center';x.shadowColor='#000';x.shadowBlur=4;x.fillText('লিমা ❤️',p.x,p.y-8.85*s-bob);x.shadowBlur=0}
+
 function draw(t){requestAnimationFrame(draw);let dt=Math.min(.033,(t-last)/1000||0);last=t;moving=false;
 if(started){let gas=keys.gas||keys.ArrowUp||keys.w,brake=keys.brake||keys.ArrowDown||keys.s;
  if(driving){speed+=((gas?26:0)-(brake?34:0)-speed*.55)*dt;speed=Math.max(-8,Math.min(42,speed));
@@ -182,7 +252,7 @@ let objs=[...buildings.map(b=>({z:Math.hypot(b.x-px,b.z-pz),f:()=>box(b)})),...t
 ...coinList.filter(c=>!c.taken).map(c=>({z:Math.hypot(c.x-px,c.z-pz),f:()=>{let p=proj(c.x,c.z,4+Math.sin(t/200));if(p){x.fillStyle='#facc15';x.beginPath();x.arc(p.x,p.y,Math.max(2,p.f*2),0,7);x.fill();x.strokeStyle='#a16207';x.stroke()}}}))].sort((a,b)=>b.z-a.z);
 objs.forEach(o=>o.f());
 if(driving){drawCar(px+Math.sin(ang)*10,pz+Math.cos(ang)*10,'#ffffff',1.7);
-let gp=proj(px+Math.sin(ang)*10+Math.cos(ang)*2.2,pz+Math.cos(ang)*10-Math.sin(ang)*2.2,6.2);if(gp){x.fillStyle='#1f2937';x.beginPath();x.arc(gp.x,gp.y,1.25*gp.f,0,7);x.fill();x.fillStyle='#fbbf24';x.beginPath();x.arc(gp.x,gp.y+.25*gp.f,1.0*gp.f,0,7);x.fill();x.font=`900 ${Math.max(12,1.6*gp.f)}px system-ui`;x.textAlign='center';x.fillText('❤️',gp.x,gp.y-1.7*gp.f)}}
+let gp=proj(px+Math.sin(ang)*10+Math.cos(ang)*2.2,pz+Math.cos(ang)*10-Math.sin(ang)*2.2,6.2);if(gp){x.fillStyle='#facc15';x.beginPath();x.ellipse(gp.x,gp.y,1.25*gp.f,1.45*gp.f,0,0,7);x.fill();x.fillStyle='#f0c297';x.beginPath();x.ellipse(gp.x,gp.y+.18*gp.f,.88*gp.f,1.05*gp.f,0,0,7);x.fill();x.font=`900 ${Math.max(12,1.6*gp.f)}px system-ui`;x.textAlign='center';x.fillText('❤️',gp.x,gp.y-1.7*gp.f)}}
 else{drawCar(carX,carZ,'#ffffff',1.15);
 drawLima(px+Math.sin(ang)*8.4+Math.cos(ang)*4.3,pz+Math.cos(ang)*8.4-Math.sin(ang)*4.3,t);
 drawSagor(px+Math.sin(ang)*9,pz+Math.cos(ang)*9,t)}
