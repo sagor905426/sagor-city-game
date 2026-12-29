@@ -16,7 +16,7 @@
 <canvas id="c"></canvas><canvas id="map" width="92" height="92"></canvas>
 <div id="hud"><span class="pill">🏙️ সাগর সিটি</span><span class="pill" id="info">🚶 হাঁটা · 🪙 0</span></div>
 <div id="hint">🚗 গাড়ির কাছে গিয়ে বাটন চাপো</div>
-<div id="start"><h1>🏙️ সাগর সিটি</h1><p>সাগর আর তার গার্লফ্রেন্ড পাশাপাশি হাঁটবে, গাড়িও চালাবে · কয়েন নাও · ট্রাফিক এড়াও</p><button id="go">▶ START</button><p>ফোন: বাটন চাপো · গাড়িতে উঠতে 🚗 · PC: ← → ↑ ↓ + E</p></div>
+<div id="start"><h1>🏙️ সাগর সিটি</h1><p>সাগর আর লিমা পাশাপাশি হাঁটবে, গাড়িও চালাবে · কয়েন নাও · ট্রাফিক এড়াও</p><button id="go">▶ START</button><p>ফোন: বাটন চাপো · গাড়িতে উঠতে 🚗 · PC: ← → ↑ ↓ + E</p></div>
 <div class="controls" id="left"><button data-k="left">◀</button><button data-k="right">▶</button></div>
 <div class="controls" id="right"><button data-k="brake">🛑</button><button data-k="gas">⚡</button></div>
 <button id="mode" title="গাড়িতে ওঠো / নামো">🚗</button>
@@ -71,7 +71,7 @@ x.fillStyle='#111';x.beginPath();x.arc(p.x,p.y-7.25*s-bob,1.25*s,Math.PI,0);x.fi
 x.fillRect(p.x-1.05*s,p.y-6.95*s-bob,2.1*s,.45*s);
 // name
 x.fillStyle='#fff';x.font=`900 ${Math.max(11,1.5*s)}px system-ui`;x.textAlign='center';x.shadowColor='#000';x.shadowBlur=4;x.fillText('সাগর',p.x,p.y-8.6*s-bob);x.shadowBlur=0}
-function drawGirlfriend(wx,wz,t){let p=proj(wx,wz,0);if(!p)return;let s=p.f,ph=walkPhase+Math.PI,bob=moving?Math.abs(Math.sin(ph))*.32*s:0,leg=moving?Math.sin(ph)*1.0*s:0;
+function drawLima(wx,wz,t){let p=proj(wx,wz,0);if(!p)return;let s=p.f,ph=walkPhase+Math.PI,bob=moving?Math.abs(Math.sin(ph))*.32*s:0,leg=moving?Math.sin(ph)*1.0*s:0;
 x.fillStyle='#0006';x.beginPath();x.ellipse(p.x,p.y,1.5*s,.42*s,0,0,7);x.fill();
 // long hair behind body
 x.fillStyle='#1f2937';x.beginPath();x.roundRect(p.x-1.15*s,p.y-7.6*s-bob,2.3*s,4.6*s,1.1*s);x.fill();
@@ -94,7 +94,7 @@ x.fillStyle='#111827';x.beginPath();x.arc(p.x,p.y-7.05*s-bob,1.18*s,Math.PI,0);x
 x.fillStyle='#111';x.beginPath();x.arc(p.x-.42*s,p.y-6.65*s-bob,.13*s,0,7);x.fill();x.beginPath();x.arc(p.x+.42*s,p.y-6.65*s-bob,.13*s,0,7);x.fill();
 x.strokeStyle='#be185d';x.lineWidth=Math.max(1,.14*s);x.beginPath();x.arc(p.x,p.y-6.25*s-bob,.42*s,.15*Math.PI,.85*Math.PI);x.stroke();
 // name + heart
-x.fillStyle='#fff';x.font=`900 ${Math.max(11,1.4*s)}px system-ui`;x.textAlign='center';x.shadowColor='#000';x.shadowBlur=4;x.fillText('গার্লফ্রেন্ড ❤️',p.x,p.y-8.5*s-bob);x.shadowBlur=0}
+x.fillStyle='#fff';x.font=`900 ${Math.max(11,1.4*s)}px system-ui`;x.textAlign='center';x.shadowColor='#000';x.shadowBlur=4;x.fillText('লিমা ❤️',p.x,p.y-8.5*s-bob);x.shadowBlur=0}
 function draw(t){requestAnimationFrame(draw);let dt=Math.min(.033,(t-last)/1000||0);last=t;moving=false;
 if(started){let gas=keys.gas||keys.ArrowUp||keys.w,brake=keys.brake||keys.ArrowDown||keys.s;
  if(driving){speed+=((gas?26:0)-(brake?34:0)-speed*.55)*dt;speed=Math.max(-8,Math.min(42,speed));
@@ -124,7 +124,7 @@ objs.forEach(o=>o.f());
 if(driving){drawCar(px+Math.sin(ang)*10,pz+Math.cos(ang)*10,'#ffffff',1.7);
 let gp=proj(px+Math.sin(ang)*10+Math.cos(ang)*2.2,pz+Math.cos(ang)*10-Math.sin(ang)*2.2,6.2);if(gp){x.fillStyle='#1f2937';x.beginPath();x.arc(gp.x,gp.y,1.25*gp.f,0,7);x.fill();x.fillStyle='#fbbf24';x.beginPath();x.arc(gp.x,gp.y+.25*gp.f,1.0*gp.f,0,7);x.fill();x.font=`900 ${Math.max(12,1.6*gp.f)}px system-ui`;x.textAlign='center';x.fillText('❤️',gp.x,gp.y-1.7*gp.f)}}
 else{drawCar(carX,carZ,'#ffffff',1.15);
-drawGirlfriend(px+Math.sin(ang)*8.4+Math.cos(ang)*4.3,pz+Math.cos(ang)*8.4-Math.sin(ang)*4.3,t);
+drawLima(px+Math.sin(ang)*8.4+Math.cos(ang)*4.3,pz+Math.cos(ang)*8.4-Math.sin(ang)*4.3,t);
 drawSagor(px+Math.sin(ang)*9,pz+Math.cos(ang)*9,t)}
 map.fillStyle='#14532d';map.fillRect(0,0,92,92);map.fillStyle='#fff';buildings.forEach(b=>map.fillRect(46+b.x/7,46+b.z/7,3,3));
 map.fillStyle='#38bdf8';map.fillRect(44+carX/7,44+carZ/7,5,5);
